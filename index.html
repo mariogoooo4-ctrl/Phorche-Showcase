@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nine Thousand: an interactive Ferrari 458 Spider study</title>
+<meta name="description" content="Draw a circle to start the engine, then take a Ferrari 458 Spider to its 9,000 rpm redline. An interactive 3D study.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M16 5a11 11 0 1 1-9 4.6' fill='none' stroke='%23ff2a1a' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="is-locked">
+<canvas id="stage" aria-label="Interactive 3D model of a Ferrari 458 Spider" role="img"></canvas>
+
+<div id="gate">
+  <div class="gate-mid">
+    <p id="gate-text" role="status">Loading</p>
+    <p id="gate-sub"></p>
+  </div>
+  <button id="gate-skip" type="button" hidden>Start without drawing</button>
+</div>
+
+<header>
+  <a class="mark" href="#start">Nine Thousand</a>
+  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<main id="film">
+  <section id="start" data-h="190">
+    <div class="panel p-hero">
+      <h1><span>Nine thousand rpm.</span><span>No turbos.</span></h1>
+      <p>The Ferrari 458 Spider. Drag to turn it, tap it to rev, scroll to take it to the redline.</p>
+    </div>
+  </section>
+  <section id="air" data-h="230">
+    <div class="panel p-air">
+      <h2><span>Lean on</span><span>the wind.</span></h2>
+      <p>Move through the air and it bends around you. Every line follows the real shape of the body.</p>
+    </div>
+  </section>
+  <section id="light" data-h="420">
+    <div class="panel p-light">
+      <h2><span>You hold</span><span>the light.</span></h2>
+      <p id="beats"><span>Move it over the car. It is the only lamp in the room.</span><span>Twenty-inch wheels, with carbon-ceramic brakes behind them.</span><span>Take a seat. Lights, wipers and drive modes are all on the wheel.</span><span>Three tailpipes. You know what comes next.</span></p>
+    </div>
+  </section>
+  <section id="launch" data-h="230">
+    <div class="panel p-launch">
+      <h2 class="sr">Launch control</h2>
+      <button id="hold" type="button"><i></i><span>Hold to launch</span></button>
+      <p id="hold-note">Keep holding to the redline. Scroll during the run to skip ahead.</p>
+    </div>
+  </section>
+  <section id="garage" data-h="100">
+    <div class="panel p-garage">
+      <h2><span>Now make</span><span>it yours.</span></h2>
+      <div class="kit">
+        <fieldset data-kit="paint"><legend>Paint <b></b></legend><div></div></fieldset>
+        <fieldset data-kit="wheels"><legend>Wheels <b></b></legend><div></div></fieldset>
+        <fieldset data-kit="glass"><legend>Glass <b></b></legend><div></div></fieldset>
+        <div class="acts">
+          <button id="night" type="button" aria-pressed="false">Lights</button>
+          <button id="donut" type="button">Donut</button>
+          <button id="shot" type="button">Save</button>
+        </div>
+      </div>
+      <p class="credit">Unofficial fan study, not affiliated with Ferrari. Model by <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">vicent091036</a>, scene from the <a href="https://threejs.org/examples/#webgl_materials_car" target="_blank" rel="noopener">three.js car example</a>.</p>
+    </div>
+  </section>
+</main>
+
+<nav id="tach" aria-label="Chapters">
+  <output id="rpm" aria-hidden="true">0</output>
+  <div id="ticks" aria-hidden="true"></div>
+  <ol></ol>
+</nav>
+<noscript>This 3D showcase needs JavaScript and WebGL.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
